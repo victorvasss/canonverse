@@ -1,0 +1,33 @@
+/* --- Shared Checkbox Styles (Cleaned Up) --- */
+.item-checkbox-area { /* Base container for positioning */
+    flex-shrink: 0;
+    position: relative;
+}
+.timeline-checkbox-input { /* Hidden actual checkbox */
+    opacity: 0; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    margin: 0; padding: 0; z-index: 1; cursor: pointer;
+}
+.timeline-checkbox-label { /* Visual representation */
+    display: block; width: 18px; height: 18px; border: 2px solid var(--purple); border-radius: 3px; background-color: white;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    transition: background-color 0.2s ease, border-color 0.2s ease; pointer-events: none;
+}
+.timeline-checkbox-label::after { /* Checkmark */
+    content: "\2714"; /* check mark */
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0);
+    font-size: 14px; color: white; transition: transform 0.2s ease; line-height: 1;
+    font-family: 'Arial', sans-serif; /* Ensure font supports checkmark */
+}
+
+.timeline-checkbox-input:checked + .timeline-checkbox-label { background-color: var(--purple); border-color: var(--purple); }
+.timeline-checkbox-input:checked + .timeline-checkbox-label::after { transform: translate(-50%, -50%) scale(1); }
+.timeline-checkbox-input:focus + .timeline-checkbox-label { box-shadow: 0 0 0 2px rgba(135, 118, 186, 0.4); }
+
+/* List View Checkbox Position */
+#checklist.view-mode-list .item-checkbox-area { width: 20px; height: 20px; margin-left: 0.5rem; margin-right: 10px; }
+/* Card view: round "watched" badge on the poster */
+#checklist.view-mode-card .item-checkbox-area { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; margin: 0; padding: 0; background: none; z-index: 2; }
+#checklist.view-mode-card .timeline-checkbox-label { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; background: rgba(0, 0, 0, 0.5); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+#checklist.view-mode-card .timeline-checkbox-label::after { font-size: 18px; }
+#checklist.view-mode-card .timeline-checkbox-input:checked + .timeline-checkbox-label { background: var(--purple); border-color: #fff; }
+#checklist.view-mode-card .item-checkbox-area:hover .timeline-checkbox-label { background: rgba(135, 118, 186, 0.8); }

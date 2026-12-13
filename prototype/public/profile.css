@@ -1,0 +1,15 @@
+/* --- Profile Page --- */
+#profile-page { display: none; max-width: 900px; margin: 0 auto; padding: 2rem; box-sizing: border-box; }
+.profile-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+#profile-title { color: var(--purple); font-family: 'Hauora', sans-serif; margin: 0; }
+.profile-content h2 { color: var(--purple); font-family: 'Hauora', sans-serif; margin-top: 2rem; margin-bottom: 1rem; }
+#franchise-progress-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 2rem; margin-top: 1rem; }
+.progress-wheel-card { background-color: #fff; border-radius: 10px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.progress-wheel-card h3 { margin: 0 0 1rem 0; font-size: 1.1rem; color: #333; }
+.progress-wheel { width: 120px; height: 120px; border-radius: 50%; position: relative; background: conic-gradient( var(--purple) 0% var(--percentage, 0%), #e9ecef var(--percentage, 0%) 100% ); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+.progress-wheel::before { content: ''; position: absolute; left: 15px; top: 15px; right: 15px; bottom: 15px; background: #fff; border-radius: 50%; z-index: 1; }
+.progress-wheel-text { position: relative; z-index: 2; font-size: 1.4rem; font-weight: bold; color: var(--purple); }
+@supports not (background: conic-gradient(red, blue)) { .progress-wheel { border: 15px solid #e9ecef; border-top-color: var(--purple); transform: rotate(0deg); } .progress-wheel::before { display: none; } }
+.progress-wheel-counts { font-size: 0.9rem; color: #6c757d; }.progress-wheel-card { cursor: pointer; transition: transform .2s; }
+.progress-wheel-card:hover { transform: translateY(-3px); }
+#profile-page { padding-top: 2rem; }

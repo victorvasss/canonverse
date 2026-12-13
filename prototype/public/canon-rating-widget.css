@@ -1,0 +1,72 @@
+/* --- Canon Rating Widget --- */
+.canon-rating-widget {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.canon-rating-widget .rating-btn {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 6px 12px;
+    margin-right: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.canon-rating-widget .rating-btn:hover {
+    background-color: #e0e0e0;
+    border-color: #bbb;
+}
+
+.canon-rating-widget .rating-btn.selected {
+    background-color: var(--purple); /* Or your theme color */
+    color: white;
+    border-color: var(--purple-dark); /* Darker shade of theme color */
+}
+
+.canon-rating-widget .rating-btn[data-rating="canon"].selected {
+    background-color: #28a745; /* Green for Canon */
+    border-color: #1e7e34;
+}
+.canon-rating-widget .rating-btn[data-rating="soft-canon"].selected {
+    background-color: #ffc107; /* Yellow for Soft Canon */
+    color: #333;
+    border-color: #d39e00;
+}
+.canon-rating-widget .rating-btn[data-rating="non-canon"].selected {
+    background-color: #dc3545; /* Red for Non-Canon */
+    border-color: #b02a37;
+}
+
+.canon-rating-widget .current-user-rating {
+    display: block; /* Initially none, shown by JS */
+    font-size: 0.9em;
+    margin-top: 8px;
+    color: #555;
+}
+.canon-rating-widget .current-user-rating span {
+    font-weight: bold;
+}
+
+.community-rating-summary {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #333;
+    background-color: #f9f9f9;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+.community-rating-summary .consensus-value {
+    font-weight: bold;
+}
+.community-rating-summary .vote-count {
+    margin-right: 10px;
+    font-size: 0.85em;
+    color: #666;
+}
+.community-rating-summary .vote-count.canon-count { color: #28a745; }
+.community-rating-summary .vote-count.soft-canon-count { color: #b78b00; } /* Darker yellow for text */
+.community-rating-summary .vote-count.non-canon-count { color: #dc3545; }.canon-rating-widget .rating-btn:disabled { opacity: .5; cursor: not-allowed; }
+.community-rating-summary .vote-count { display: inline-block; }

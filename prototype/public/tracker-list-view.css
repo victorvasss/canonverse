@@ -1,0 +1,33 @@
+/* Checklist Container Base */
+#checklist { margin-top: 1rem; margin-right: 0; }
+
+/* --- List View Specific Styles --- */
+#checklist.view-mode-list .timeline-section { margin: 1rem 0; background: rgba(255,255,255,0.9); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+#checklist.view-mode-list .timeline-section h2 { color: var(--purple); border-bottom: 2px solid var(--gold); padding-bottom: 0.5rem; margin-top: 0; margin-bottom: 1.5rem; font-family: 'Hauora', sans-serif; }
+#checklist.view-mode-list .timeline-item { display: flex; flex-direction: column; margin-bottom: 0.5rem; background: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; position: relative; }
+#checklist.view-mode-list .item-main-row { display: flex; align-items: center; gap: 1rem; padding: 10px 5px 10px 15px; width: 100%; box-sizing: border-box; }
+#checklist.view-mode-list .timeline-year { color: var(--gold); font-weight: bold; width: 80px; text-align: right; flex-shrink: 0; }
+#checklist.view-mode-list .item-content { display: flex; align-items: center; justify-content: space-between; flex-grow: 1; overflow: hidden; gap: 0.5rem; }
+#checklist.view-mode-list .media-title-clickable { flex-grow: 1; margin: 0; font-size: 1rem; font-weight: bold; cursor: pointer; margin-right: 1rem; transition: color 0.2s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#checklist.view-mode-list .media-title-clickable:hover { color: var(--purple); }
+#checklist.view-mode-list .media-info { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #6c757d; flex-shrink: 0; }
+#checklist.view-mode-list .media-year-info { opacity: 0.8; }
+#checklist.view-mode-list .media-icon { font-size: 16px; }
+#checklist.view-mode-list .movie-icon { color: #6ec6ff; }
+#checklist.view-mode-list .tv-icon { color: #81c784; }
+#checklist.view-mode-list .game-icon { color: #dc3545; }
+#checklist.view-mode-list .item-details { display: none; padding: 0 15px 15px 15px; margin-left: 15px; margin-right: 15px; background-color: #f8f9fa; border-top: 1px solid #eee; }
+#checklist.view-mode-list .timeline-item.expanded .item-details { display: block; }
+#checklist.view-mode-list .details-content { display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap: wrap; }
+#checklist.view-mode-list .details-left { flex-shrink: 0; }
+#checklist.view-mode-list .details-poster { width: 150px; height: auto; display: block; border-radius: 4px; }
+#checklist.view-mode-list .details-right { flex-grow: 1; min-width: 200px; }
+#checklist.view-mode-list .details-right h4 { margin: 0 0 0.5rem 0; color: var(--purple); font-family: 'Hauora', sans-serif; }
+#checklist.view-mode-list .details-right p { margin: 0 0 1rem 0; font-size: 0.9rem; line-height: 1.5; }
+#checklist.view-mode-list .canon-rating { min-height: 40px; }
+#checklist.view-mode-list .media-card-grid { display: none; } /* Hide card grid */#checklist.view-mode-list .book-icon { color: #b08968; }
+#checklist.view-mode-list div.details-poster { width: 150px; aspect-ratio: 2 / 3; background: #ddd; }
+#checklist.view-mode-list .details-meta { color: #666; font-size: .85rem; margin-bottom: .6rem; }
+#checklist.view-mode-list .timeline-item.completed .media-title-clickable { color: #777; text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+#checklist.view-mode-list .timeline-year { font-size: .85rem; }
+#checklist .empty-note { text-align: center; color: #777; padding: 2rem; }

@@ -1,0 +1,25 @@
+/* Details popup (card view) */
+.modal {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0, 0, 0, 0.6);
+    display: none; align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-box {
+    position: relative; background: #fff; border-radius: 10px;
+    width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+    padding: 1.5rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.modal-box h2 { margin: 0 2rem 1rem 0; color: var(--purple); font-family: 'Hauora', sans-serif; }
+.modal-box h2 small { color: #777; font-weight: normal; font-size: .6em; }
+.modal-close {
+    position: absolute; top: 10px; right: 12px; border: none; background: none;
+    font-size: 1.8rem; line-height: 1; cursor: pointer; color: #555;
+}
+.modal-close:hover { color: var(--black); }
+/* the details layout reused from list view */
+.modal-box .details-content { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.modal-box .details-poster { width: 150px; height: auto; display: block; border-radius: 4px; }
+.modal-box div.details-poster { aspect-ratio: 2 / 3; background: #ddd; }
+.modal-box .details-right { flex: 1; min-width: 200px; }
+.modal-box .details-right h4 { margin: 0 0 .5rem; color: var(--purple); }
+.modal-box .details-meta { color: #666; font-size: .85rem; margin-bottom: .6rem; }

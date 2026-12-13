@@ -1,0 +1,54 @@
+/* Styles specific to the .auth-bar, .site-title, search, and .auth-section */
+
+
+  .auth-bar {
+    padding: 0.75rem 2rem;
+    background: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-height: 40px;
+    position: relative;
+    z-index: 1010;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.site-title {
+    font-family: 'Hauora', sans-serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    z-index: 1050;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    margin-right: auto;  /* Pushes other items right */
+    flex-shrink: 0;      /* Prevents shrinking */
+    padding-right: 2rem; /* Space between title and search */
+}
+.site-title:hover { opacity: 0.8; }
+.site-title span.canon { color: var(--gold); }
+.site-title span.verse { color: var(--purple); }
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0; /* Prevents shrinking */
+}
+.auth-form { display: flex; gap: 1rem; align-items: center; }
+.auth-actions { display: flex; gap: 1rem; }
+.auth-input { padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; width: 180px; }
+.auth-button { background: var(--gold); border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.auth-button:hover { opacity: 0.9; }
+/* search + welcome (from the original style.css) */
+.auth-bar { position: sticky; top: 0; flex-wrap: wrap; }
+.search-container { flex-grow: 1; flex-shrink: 1; max-width: 450px; margin: 0 1rem; position: relative; }
+#global-search-input { width: 100%; padding: 8px 15px; border: 1px solid #ccc; border-radius: 20px; font-size: .95rem; box-sizing: border-box; transition: border-color .2s, box-shadow .2s; }
+#global-search-input:focus { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(135,118,186,.3); outline: none; }
+.welcome-message { align-items: center; gap: 1rem; font-weight: bold; flex-wrap: wrap; }
+.auth-form { flex-wrap: wrap; }
+.auth-button:disabled { opacity: .6; cursor: not-allowed; }
+.site-title { padding-right: 1rem; }
+@media (max-width: 760px) { .auth-bar { padding: .5rem 1rem; } .auth-input { width: 130px; } }

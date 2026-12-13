@@ -1,0 +1,14 @@
+{
+  "name": "canonverse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CanonVerse - canon media tracker",
+  "scripts": {
+    "seed": "node seed.js",
+    "test": "node tests/run.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  },
+  "devDependencies": {}
+}

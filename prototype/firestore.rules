@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Franchise catalogue: everyone can read, only the seed script (admin SDK) writes.
+    match /franchises/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Each user can only read/write their own document.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Community canon votes: public to read, signed-in users may update counters.
+    // (Client-side counting can be abused; for a real launch move this to a Cloud Function.)
+    match /mediaAggregates/{mediaId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['franchiseId','canon_votes','soft_canon_votes','non_canon_votes'])
+        && request.resource.data.canon_votes >= 0
+        && request.resource.data.soft_canon_votes >= 0
+        && request.resource.data.non_canon_votes >= 0;
+      allow delete: if false;
+    }
+  }
+}
