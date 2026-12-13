@@ -1,59 +1,56 @@
-# Canonverse
+# CanonVerse
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+A tracker for big fictional universes (Star Wars, MCU, DC, Cosmere): tick off the films, shows, games and books you have consumed, see your progress, switch between release order and in-universe order, and vote on what is canon.
 
-## Development server
+**Live:** https://canon-media-tracker.web.app
 
-To start a local development server, run:
+## Team
 
-```bash
-ng serve
-```
+| Area | Owner |
+|---|---|
+| A. Data and accounts (setup, Firebase, auth, services, deployment) | Viktor |
+| B. Tracker UI and franchise content | Thanos |
+| C. Community (canon votes, profile) | Abdul |
+| D. Integrations and quality (TMDB, tests, README, user guide) | Emre |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Local setup
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Requirements: [Node.js](https://nodejs.org/) 22.22+ (or 24.15+).
 
 ```bash
-ng generate --help
+git clone https://github.com/victorvasss/canonverse.git
+cd canonverse
+npm install
+npm start
 ```
 
-## Building
+Then open http://localhost:4200.
 
-To build the project run:
+Other commands:
+
+- `npm test` - run the unit tests
+- `npm run build` - production build into `dist/canonverse/browser`
+
+## Deployment
+
+The app is hosted on Firebase Hosting (Firebase project `canon-media-tracker`).
+Settings live in `firebase.json` and `.firebaserc`.
 
 ```bash
-ng build
+npm install -g firebase-tools   # once per computer
+firebase login                  # once, with a Google account that has access to the project
+npm run build
+firebase deploy --only hosting
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Working rules
 
-## Running unit tests
+- `main` always builds and runs.
+- One branch per feature (`feature/tracker-list`), merged through a pull request.
+- Every pull request needs one approval from another team member.
+- API keys and secrets never go into the repo.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Repository structure
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/` - the Angular app
+- `prototype/` - the original plain-JavaScript prototype (reference design, franchise seed data, seed script, Firestore rules)
