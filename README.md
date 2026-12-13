@@ -15,7 +15,7 @@ A tracker for big fictional universes (Star Wars, MCU, DC, Cosmere): tick off th
 
 ## Local setup
 
-Requirements: [Node.js](https://nodejs.org/) 22.22+ (or 24.15+).
+Requirements: [Node.js](https://nodejs.org/) 24 (LTS), e.g. `nvm install 24`.
 
 ```bash
 git clone https://github.com/victorvasss/canonverse.git
