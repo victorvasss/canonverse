@@ -20,7 +20,6 @@ Every idea for the project, grouped by when it makes sense and ordered inside ea
 
 ## Do next, in this order
 
-1. Merge the Alien/Predator pull request (Thanos)
 2. Progress saved in the browser: the service, then the tick boxes and progress bar (Viktor, Thanos)
 3. Franchise data: Dune, Lord of the Rings, Star Trek, plus banners (Thanos)
 4. Details popup with TMDB posters and summaries (Emre)
@@ -48,7 +47,7 @@ Ordered from easiest to hardest. Progress is saved in the browser until login ex
 - [ ] **Franchise: Star Trek**: Series, films and the newer shows, in release order and in stardate order. _Hard · Thanos · not started_ Popular pick. The biggest of the four: many series, so eras are by series.
 - [ ] **Franchise: Dune**: The books, the 1984 film, the miniseries and Villeneuve's films. _Medium · Thanos · not started_ Niche pick. Books are not in TMDB, so those entries are written by hand.
 - [ ] **Franchise: Lord of the Rings**: Tolkien's books, Jackson's films and The Rings of Power on one Middle-earth timeline. _Medium · Thanos · not started_ Popular pick. Good test for the canon vote: books versus adaptations.
-- [ ] **Franchise: Alien and Predator**: The Alien films, the Predator films and the crossovers, with both timeline and release grouping. _Easy · Thanos · in a pull request_ Live in the database. Grouping code is in a pull request. The soft-canon call for the AVP films comes with the canon vote.
+- [x] **Franchise: Alien and Predator**: The Alien films, the Predator films and the crossovers, with both timeline and release grouping. _Easy · Thanos · done_. The soft-canon call for the AVP films comes with the canon vote.
 - [ ] **Mark as consumed, progress bar and percentage**: Tick items off; a bar shows how far you are in each franchise. _Medium · Viktor, Thanos · in the prototype, needs porting_ Prototype has it. Saved in the browser first, moves to the account later.
 - [ ] **Hide items from my progress**: Leave out items you do not count, such as non-canon ones. _Medium · Viktor, Thanos · not started_ Needs the progress service first.
 - [ ] **Details popup**: Click an item to see poster, summary, type, era and release date. _Medium · Emre · in the prototype, needs porting_ Prototype has it. Poster and summary come from TMDB.
