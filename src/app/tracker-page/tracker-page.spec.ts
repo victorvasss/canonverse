@@ -148,4 +148,20 @@ describe('TrackerPage', () => {
     const headings = [...element.querySelectorAll('.timeline-section h2')].map((e) => e.textContent);
     expect(headings).toEqual(['Modern day', 'Prometheus Era', 'Alien Era']);
   });
+
+  it('offers a mixed release order only for franchises with release groups', async () => {
+    const optionValues = (): string[] =>
+      [...element.querySelectorAll('select')[1].querySelectorAll('option')].map((o) => o.value);
+    expect(optionValues()).toEqual(['chronology', 'release']);
+    await open('alien-predator');
+    expect(optionValues()).toEqual(['chronology', 'release', 'release-mixed']);
+  });
+
+  it('shows one list by release date in mixed release order', async () => {
+    await open('alien-predator');
+    choose(1, 'release-mixed');
+    expect(element.querySelector('.timeline-section h2')?.textContent).toContain('Release Order');
+    const titles = [...element.querySelectorAll('.media-title-clickable')].map((e) => e.textContent);
+    expect(titles).toEqual(['Alien', 'Predator', 'Alien vs. Predator', 'Prometheus']);
+  });
 });

@@ -23,7 +23,12 @@
 
       <select aria-label="Sort order" [value]="sortMethod()" (change)="onSortChange($event)">
         <option value="chronology">In-Universe Order</option>
-        <option value="release">Release Date Order</option>
+        <option value="release">
+          {{ hasReleaseGroups() ? 'Release Date Order (grouped)' : 'Release Date Order' }}
+        </option>
+        @if (hasReleaseGroups()) {
+          <option value="release-mixed">Release Date Order (mixed)</option>
+        }
       </select>
 
       <div class="view-toggle">

@@ -6,7 +6,7 @@ import { MediaItemView } from '../media-item/media-item';
 import { MediaItem, MediaType } from '../models';
 import { FranchiseService } from '../services/franchise.service';
 
-type SortMethod = 'chronology' | 'release';
+type SortMethod = 'chronology' | 'release' | 'release-mixed';
 type ViewMode = 'list' | 'card';
 
 /** A media item together with the position of its era. */
@@ -81,6 +81,11 @@ export class TrackerPage {
     return this.allItems().filter((item) => !type || item.type === type);
   });
 
+  /** Only franchises with release groups offer the extra mixed release order. */
+  protected readonly hasReleaseGroups = computed(
+    () => (this.franchise()?.releaseGroupOrder?.length ?? 0) > 0,
+  );
+
   protected readonly flatHeading = computed(() =>
     this.sortMethod() === 'chronology' ? 'In-Universe Order' : 'Release Order',
   );
@@ -88,6 +93,7 @@ export class TrackerPage {
   /**
    * List view groups items under headings:
    * - release order + franchise has releaseGroupOrder: by release group (e.g. Alien, Predator, Crossovers);
+   *   'release-mixed' skips the groups and shows one list by release date;
    * - release order + eraGrouping 'release' (MCU): by era, which are release phases;
    * - in-universe order (all other franchises): by era;
    * Everything else, and the whole card view, is one flat list.
