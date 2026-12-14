@@ -10,6 +10,7 @@ export interface MediaItem {
   type: MediaType;
   year: number;
   era: string;
+  releaseGroup?: string; // optional heading in release order, e.g. 'Predator films'
   release_date: string; // 'YYYY-MM-DD' or 'YYYY'
   chronology_order: number; // global in-universe order
   inUniverseDate?: string; // e.g. '19 BBY'
@@ -27,7 +28,8 @@ export interface Franchise {
   title: string;
   posterURL?: string;
   bannerURL?: string;
-  eraGrouping?: 'release'; // MCU: groups follow release order
+  eraGrouping?: 'release'; // MCU: era groups follow release order
+  releaseGroupOrder?: string[]; // order of the release-order headings; items name theirs in releaseGroup
   categories: Record<string, Era>; // key = era name
 }
 

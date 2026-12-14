@@ -24,6 +24,25 @@ const titleCompare = (a: MediaItem, b: MediaItem): number => a.title.localeCompa
 const releaseKey = (m: MediaItem): string => m.release_date || String(m.year ?? '');
 const chronologyKey = (m: MediaItem): number => m.chronology_order ?? 1e9;
 
+/** Collects items under a heading (keyOf), orders the headings (orderOf) and sorts inside each one. */
+function buildGroups(
+  items: TrackedItem[],
+  keyOf: (item: TrackedItem) => string,
+  orderOf: (item: TrackedItem) => number,
+  compare: (a: TrackedItem, b: TrackedItem) => number,
+): ItemGroup[] {
+  const byHeading = new Map<string, { order: number; items: TrackedItem[] }>();
+  for (const item of items) {
+    const heading = keyOf(item);
+    const group = byHeading.get(heading) ?? { order: orderOf(item), items: [] };
+    group.items.push(item);
+    byHeading.set(heading, group);
+  }
+  return [...byHeading.entries()]
+    .sort(([nameA, a], [nameB, b]) => a.order - b.order || nameA.localeCompare(nameB))
+    .map(([heading, group]) => ({ heading, items: group.items.sort(compare) }));
+}
+
 @Component({
   selector: 'app-tracker-page',
   imports: [RouterLink, MediaItemView],
@@ -67,33 +86,43 @@ export class TrackerPage {
   );
 
   /**
-   * List view groups by era (in-universe sort; for franchises with eraGrouping 'release',
-   * such as the MCU, the release sort). Everything else is one flat list.
+   * List view groups items under headings:
+   * - release order + franchise has releaseGroupOrder: by release group (e.g. Alien, Predator, Crossovers);
+   * - release order + eraGrouping 'release' (MCU): by era, which are release phases;
+   * - in-universe order (all other franchises): by era;
+   * Everything else, and the whole card view, is one flat list.
    */
   protected readonly groups = computed<ItemGroup[]>(() => {
-    const releaseGroups = this.franchise()?.eraGrouping === 'release';
+    const franchise = this.franchise();
+    const releaseGroups = franchise?.eraGrouping === 'release';
+    const lines = franchise?.releaseGroupOrder ?? [];
     const sort = this.sortMethod();
     const items = this.visibleItems();
-    const groupByEra =
-      this.viewMode() === 'list' && (releaseGroups ? sort === 'release' : sort === 'chronology');
+    const listView = this.viewMode() === 'list';
 
-    if (groupByEra) {
-      const byEra = new Map<string, { order: number; items: TrackedItem[] }>();
-      for (const item of items) {
-        const group = byEra.get(item.era) ?? { order: item.eraOrder, items: [] };
-        group.items.push(item);
-        byEra.set(item.era, group);
-      }
-      return [...byEra.entries()]
-        .sort(([nameA, a], [nameB, b]) => a.order - b.order || nameA.localeCompare(nameB))
-        .map(([heading, group]) => ({
-          heading,
-          items: group.items.sort((a, b) =>
-            releaseGroups
-              ? releaseKey(a).localeCompare(releaseKey(b)) || titleCompare(a, b)
-              : chronologyKey(a) - chronologyKey(b) || titleCompare(a, b),
-          ),
-        }));
+    if (listView && sort === 'release' && lines.length > 0) {
+      const position = (name: string): number => {
+        const index = lines.indexOf(name);
+        return index < 0 ? lines.length : index;
+      };
+      return buildGroups(
+        items,
+        (item) => item.releaseGroup ?? 'Other',
+        (item) => position(item.releaseGroup ?? 'Other'),
+        (a, b) => releaseKey(a).localeCompare(releaseKey(b)) || titleCompare(a, b),
+      );
+    }
+
+    if (listView && (releaseGroups ? sort === 'release' : sort === 'chronology')) {
+      return buildGroups(
+        items,
+        (item) => item.era,
+        (item) => item.eraOrder,
+        (a, b) =>
+          releaseGroups
+            ? releaseKey(a).localeCompare(releaseKey(b)) || titleCompare(a, b)
+            : chronologyKey(a) - chronologyKey(b) || titleCompare(a, b),
+      );
     }
 
     const sorted = [...items].sort((a, b) =>

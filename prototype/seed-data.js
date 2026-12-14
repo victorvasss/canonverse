@@ -1,8 +1,10 @@
 /* ======================================================================
    CanonVerse seed data (pure data - no Firebase here, so it can be tested).
 
-   Row format:  [id, title, type, release_date, inUniverseDate, plotSummary]
+   Row format:  [id, title, type, release_date, inUniverseDate, plotSummary, releaseGroup]
      type: movie | tv | game | book
+     releaseGroup (optional): the heading in release order, e.g. 'Predator'. A franchise that uses it
+       also lists the heading order in its meta: releaseGroupOrder: ['Alien', 'Predator', ...]
      release_date: "YYYY-MM-DD" or "YYYY"
    chronology_order is assigned automatically: the order in which rows appear
    in this file (eras first, then rows inside an era) IS the in-universe order.
@@ -26,7 +28,7 @@ function buildFranchise(meta, eras, chronologyIds) {
     eras.forEach(([eraName, rows], i) => {
         categories[eraName] = {
             order: i + 1,
-            media: rows.map(([id, title, type, release, inUniverse, summary]) => {
+            media: rows.map(([id, title, type, release, inUniverse, summary, releaseGroup]) => {
                 const item = {
                     id, title, type,
                     year: Number(String(release).slice(0, 4)),
@@ -36,6 +38,7 @@ function buildFranchise(meta, eras, chronologyIds) {
                 };
                 if (inUniverse) item.inUniverseDate = inUniverse;
                 if (summary) item.plotSummary = summary;
+                if (releaseGroup) item.releaseGroup = releaseGroup;
                 if (posters[id]) item.posterPath = posters[id];
                 return item;
             })
@@ -177,5 +180,8 @@ franchises['cosmere'] = buildFranchise(
         ]]
     ]
 );
+
+// More franchises live in their own file in the franchises/ folder: one file each.
+require('./franchises/alien-predator')(buildFranchise, franchises);
 
 module.exports = { franchises, buildFranchise };
