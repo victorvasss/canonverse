@@ -36,7 +36,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
 
     await page.goto(url);
     await page.waitForSelector('.franchise-card');
-    ok(await page.locator('.franchise-card').count() === 4, 'landing shows 4 franchise cards');
+    ok(await page.locator('.franchise-card').count() === Object.keys(franchises).length, 'landing shows a card per franchise');
 
     // search on landing
     await page.fill('#global-search-input', 'star');

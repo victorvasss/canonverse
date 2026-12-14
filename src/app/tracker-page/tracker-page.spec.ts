@@ -27,8 +27,35 @@ const starWars: Franchise = {
   },
 };
 
+const alien: Franchise = {
+  id: 'alien-predator',
+  title: 'Alien and Predator',
+  releaseGroupOrder: ['Alien', 'Predator', 'Crossovers'],
+  categories: {
+    'Modern day': {
+      order: 1,
+      media: [
+        { id: 'predator', title: 'Predator', type: 'movie', year: 1987, era: 'Modern day', releaseGroup: 'Predator', release_date: '1987-06-12', chronology_order: 1 },
+        { id: 'avp', title: 'Alien vs. Predator', type: 'movie', year: 2004, era: 'Modern day', releaseGroup: 'Crossovers', release_date: '2004-08-13', chronology_order: 2 },
+      ],
+    },
+    'Prometheus Era': {
+      order: 2,
+      media: [
+        { id: 'prometheus', title: 'Prometheus', type: 'movie', year: 2012, era: 'Prometheus Era', releaseGroup: 'Alien', release_date: '2012-06-08', chronology_order: 3 },
+      ],
+    },
+    'Alien Era': {
+      order: 3,
+      media: [
+        { id: 'alien', title: 'Alien', type: 'movie', year: 1979, era: 'Alien Era', releaseGroup: 'Alien', release_date: '1979-05-25', chronology_order: 4 },
+      ],
+    },
+  },
+};
+
 const fakeFranchiseService = {
-  franchises: signal<Franchise[]>([starWars]),
+  franchises: signal<Franchise[]>([starWars, alien]),
   loading: signal(false),
   error: signal<string | null>(null),
 };
@@ -36,6 +63,21 @@ const fakeFranchiseService = {
 describe('TrackerPage', () => {
   let fixture: ComponentFixture<TrackerPage>;
   let element: HTMLElement;
+
+  async function open(id: string): Promise<void> {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [TrackerPage],
+      providers: [
+        provideRouter([]),
+        { provide: FranchiseService, useValue: fakeFranchiseService },
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id })) } },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(TrackerPage);
+    fixture.detectChanges();
+    element = fixture.nativeElement as HTMLElement;
+  }
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -90,5 +132,20 @@ describe('TrackerPage', () => {
     fixture.detectChanges();
     expect(element.querySelectorAll('.media-card').length).toBe(4);
     expect(element.querySelector('.timeline-section')).toBeNull();
+  });
+
+  it('groups by release group, in the franchise\'s own order, when sorted by release', async () => {
+    await open('alien-predator');
+    const headings = [...element.querySelectorAll('.timeline-section h2')].map((e) => e.textContent);
+    expect(headings).toEqual(['Alien', 'Predator', 'Crossovers']);
+    const alienTitles = [...element.querySelectorAll('.timeline-section')[0].querySelectorAll('.media-title-clickable')].map((e) => e.textContent);
+    expect(alienTitles).toEqual(['Alien', 'Prometheus']);
+  });
+
+  it('groups the same franchise by timeline era when sorted by in-universe order', async () => {
+    await open('alien-predator');
+    choose(1, 'chronology');
+    const headings = [...element.querySelectorAll('.timeline-section h2')].map((e) => e.textContent);
+    expect(headings).toEqual(['Modern day', 'Prometheus Era', 'Alien Era']);
   });
 });
