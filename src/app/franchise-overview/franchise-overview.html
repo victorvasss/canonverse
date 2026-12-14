@@ -1,0 +1,17 @@
+@if (franchiseService.loading()) {
+  <p class="empty-note">Loading franchises…</p>
+} @else if (franchiseService.error(); as error) {
+  <p class="error-note">{{ error }}</p>
+} @else {
+  <main class="landing-grid">
+    @for (franchise of filtered(); track franchise.id) {
+      <a [routerLink]="['/franchise', franchise.id]">
+        <app-franchise-card [franchise]="franchise" />
+      </a>
+    }
+  </main>
+
+  @if (filtered().length === 0) {
+    <p class="empty-note">No franchise matches your search.</p>
+  }
+}

@@ -1,0 +1,7 @@
+<div class="franchise-card" role="img" [attr.aria-label]="franchise().title">
+  @if (franchise().posterURL) {
+    <div class="card-image" [style.background-image]="'url(' + franchise().posterURL + ')'"></div>
+  } @else {
+    <div class="card-fallback">{{ franchise().title }}</div>
+  }
+</div>

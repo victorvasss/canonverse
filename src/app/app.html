@@ -1,22 +1,18 @@
-<header>
-  <h1>CanonVerse</h1>
+<header class="auth-bar">
+  <h1 class="site-title">
+    <a routerLink="/"><span class="canon">Canon</span><span class="verse">Verse</span></a>
+  </h1>
+
+  <div class="search-container">
+    <input
+      type="search"
+      id="global-search-input"
+      placeholder="Search for a franchise..."
+      aria-label="Search for a franchise"
+      [value]="searchService.query()"
+      (input)="onSearch($event)"
+    />
+  </div>
 </header>
 
-<main>
-  <!-- Temporary check that Firestore data arrives. Area B replaces this with the real franchise overview. -->
-  @if (franchiseService.loading()) {
-    <p>Loading franchises…</p>
-  } @else if (franchiseService.error(); as error) {
-    <p class="error">{{ error }}</p>
-  } @else {
-    <ul class="franchise-list">
-      @for (franchise of franchiseService.franchises(); track franchise.id) {
-        <li>{{ franchise.title }}</li>
-      } @empty {
-        <li>No franchises found.</li>
-      }
-    </ul>
-  }
-
-  <router-outlet />
-</main>
+<router-outlet />

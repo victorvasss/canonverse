@@ -1,0 +1,26 @@
+/* Item row and poster card, carried over from the prototype's tracker-list-view.css and tracker-card-view.css */
+:host { display: block; }
+
+/* ---- list row ---- */
+.timeline-item { display: flex; flex-direction: column; margin-bottom: 0.5rem; background: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); overflow: hidden; position: relative; }
+.item-main-row { display: flex; align-items: center; gap: 1rem; padding: 10px 5px 10px 15px; width: 100%; }
+.timeline-year { color: var(--gold); font-weight: bold; font-size: 0.85rem; width: 80px; text-align: right; flex-shrink: 0; }
+.item-content { display: flex; align-items: center; justify-content: space-between; flex-grow: 1; overflow: hidden; gap: 0.5rem; }
+.media-title-clickable { flex-grow: 1; margin: 0 1rem 0 0; font-size: 1rem; font-weight: bold; color: var(--black); font-family: inherit; cursor: pointer; transition: color 0.2s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.media-title-clickable:hover { color: var(--purple); }
+.media-info { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #6c757d; flex-shrink: 0; }
+.media-year-info { opacity: 0.8; }
+.media-icon { font-size: 16px; }
+.movie-icon { color: #6ec6ff; }
+.tv-icon { color: #81c784; }
+.game-icon { color: #dc3545; }
+.book-icon { color: #b08968; }
+
+/* ---- poster card ---- */
+.media-card { background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); overflow: hidden; display: flex; flex-direction: column; position: relative; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; height: 100%; }
+.media-card:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2); }
+.media-card-poster { width: 100%; aspect-ratio: 2 / 3; background-color: #eee; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 2rem; }
+.media-card-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media-card-info { padding: 10px; text-align: center; flex-grow: 1; }
+.media-card-title { font-size: 0.9rem; font-weight: bold; margin: 0 0 5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.media-card-year { font-size: 0.8rem; color: #6c757d; }
