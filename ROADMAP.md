@@ -20,11 +20,10 @@ Every idea for the project, grouped by when it makes sense and ordered inside ea
 
 ## Do next, in this order
 
-1. Merge the Alien/Predator pull request (Thanos)
-2. Progress saved in the browser: the service, then the tick boxes and progress bar (Viktor, Thanos)
-3. Franchise data: Dune, Lord of the Rings, Star Trek, plus banners (Thanos)
-4. Details popup with TMDB posters and summaries (Emre)
-5. Custom viewing order form, which also covers the course's form requirement (Abdul)
+1. Progress saved in the browser: the service, then the tick boxes and progress bar (Viktor, Thanos)
+2. Franchise data: Dune, Lord of the Rings, Star Trek, plus banners (Thanos)
+3. Details popup with TMDB posters and summaries (Emre)
+4. Custom viewing order form, which also covers the course's form requirement (Abdul)
 
 ## Working now
 
