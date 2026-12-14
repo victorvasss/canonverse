@@ -1,0 +1,80 @@
+@if (franchiseService.loading()) {
+  <p class="empty-note">Loading…</p>
+} @else if (franchise(); as franchise) {
+  @if (franchise.bannerURL) {
+    <div class="franchise-banner" [style.background-image]="'url(' + franchise.bannerURL + ')'"></div>
+  }
+
+  <section class="tracker-page">
+    <h1 class="franchise-title">{{ franchise.title }}</h1>
+
+    <div class="tracker-header">
+      <a class="back-button" routerLink="/">&larr; Back to Franchises</a>
+    </div>
+
+    <div class="filters">
+      <select aria-label="Filter by media type" [value]="typeFilter()" (change)="onTypeChange($event)">
+        <option value="">All Media Types</option>
+        <option value="movie">Movies</option>
+        <option value="tv">TV Shows</option>
+        <option value="game">Games</option>
+        <option value="book">Books</option>
+      </select>
+
+      <select aria-label="Sort order" [value]="sortMethod()" (change)="onSortChange($event)">
+        <option value="chronology">In-Universe Order</option>
+        <option value="release">Release Date Order</option>
+      </select>
+
+      <div class="view-toggle">
+        <button
+          type="button"
+          class="view-btn"
+          title="List View"
+          aria-label="List view"
+          [class.active]="viewMode() === 'list'"
+          (click)="viewMode.set('list')"
+        >
+          <i class="fa-solid fa-list"></i>
+        </button>
+        <button
+          type="button"
+          class="view-btn"
+          title="Card View"
+          aria-label="Card view"
+          [class.active]="viewMode() === 'card'"
+          (click)="viewMode.set('card')"
+        >
+          <i class="fa-solid fa-grip"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="checklist">
+      @if (visibleItems().length === 0) {
+        <p class="empty-note">
+          {{ allItems().length ? 'Nothing matches your filters.' : 'No media added yet.' }}
+        </p>
+      } @else {
+        @for (group of groups(); track $index) {
+          @if (viewMode() === 'card') {
+            <div class="media-card-grid">
+              @for (item of group.items; track item.id) {
+                <app-media-item [item]="item" mode="card" />
+              }
+            </div>
+          } @else {
+            <div class="timeline-section">
+              <h2>{{ group.heading ?? flatHeading() }}</h2>
+              @for (item of group.items; track item.id) {
+                <app-media-item [item]="item" mode="list" />
+              }
+            </div>
+          }
+        }
+      }
+    </div>
+  </section>
+} @else {
+  <p class="empty-note">Franchise not found.</p>
+}
